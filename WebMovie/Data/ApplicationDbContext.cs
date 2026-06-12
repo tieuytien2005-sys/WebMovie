@@ -10,6 +10,7 @@ namespace WebMovie.Data
             : base(options)
         {
         }
+        public DbSet<Cinema> Cinemas { get; set; } = null!;
         public DbSet<Movie> Movies { get; set; } = null!;
         public DbSet<Hall> Halls { get; set; } = null!;
         public DbSet<Seat> Seats { get; set; } = null!;
