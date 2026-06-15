@@ -1,0 +1,176 @@
+@{
+    ViewData["Title"] = "Chọn Ghế";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/booking.css" asp-append-version="true" />
+}
+
+<!-- Booking Header -->
+<div class="booking-header">
+    <div class="booking-header-inner">
+        <a asp-controller="Showtime" asp-action="Index" asp-route-movieId="1" class="booking-back-link">
+            <i class="bi bi-arrow-left"></i> Quay lại chọn suất chiếu
+        </a>
+        <div class="d-flex align-items-center" style="gap: 1rem;">
+            <img src="https://image.tmdb.org/t/p/w500/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg" alt="Movie" class="booking-movie-thumb" />
+            <div>
+                <h1 style="font-size: 1.3rem; font-weight: 700; margin: 0;">Avengers: Doomsday</h1>
+                <p style="font-size: 0.8rem; color: #6B6B85; margin: 0.25rem 0 0;">CineMax Quận 1 · Phòng IMAX 1 · 20:30</p>
+            </div>
+            <!-- Steps -->
+            <div class="booking-steps ms-auto d-none d-md-flex">
+                @foreach (var (step, idx) in new[] { "Suất Chiếu", "Chọn Ghế", "Combo", "Thanh Toán" }.Select((s, i) => (s, i)))
+                {
+                    <div class="booking-step">
+                        <div class="step-circle @(idx == 0 ? "completed" : idx == 1 ? "active" : "")">
+                            @if (idx == 0) { <i class="bi bi-check" style="font-size: 0.6rem;"></i> }
+                            else { @(idx + 1) }
+                        </div>
+                        <span class="step-label @(idx == 1 ? "active" : "")">@step</span>
+                    </div>
+                    @if (idx < 3) { <i class="bi bi-chevron-right step-chevron" style="font-size: 0.7rem;"></i> }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div style="max-width: 1440px; margin: 0 auto; padding: 2rem 1.5rem;">
+    <div class="row g-4">
+
+        <!-- Left: Seat Grid -->
+        <div class="col-12 col-xl-8">
+            <div class="card p-4">
+                <!-- Screen -->
+                <div class="screen-indicator">
+                    <div class="screen-line">
+                        <div class="screen-glow"></div>
+                        <div class="screen-edge"></div>
+                    </div>
+                    <div class="screen-label">MÀN HÌNH</div>
+                </div>
+
+                <!-- Seat Grid Wrapper -->
+                <div class="seat-grid-wrap mb-4">
+                    <div class="seat-grid">
+                        @{
+                            var rows = new[] { "A", "B", "C", "D", "E", "F", "G" };
+                            var seatsCount = 14;
+                            var bookedSeats = new HashSet<string> { "B5", "B6", "C7", "C8", "E4", "F1", "F2", "G7" };
+                        }
+                        @foreach (var row in rows)
+                        {
+                            <div class="seat-row">
+                                <div class="seat-row-label">@row</div>
+                                <div class="seat-row-seats">
+                                    @for (int col = 1; col <= seatsCount; col++)
+                                    {
+                                        var seatId = $"{row}{col}";
+                                        var isBooked = bookedSeats.Contains(seatId);
+                                        var isAisle = col == 4 || col == 11;
+                                        var seatType = (row == "E" || row == "F") ? "vip" : "standard";
+                                        var seatPrice = seatType == "vip" ? 150000 : 100000;
+
+                                        <button class="seat-btn @(isBooked ? "booked" : "available")"
+                                                data-seat-id="@seatId"
+                                                data-seat-type="@seatType"
+                                                data-seat-price="@seatPrice"
+                                                disabled="@(isBooked ? "disabled" : null)">
+                                            @col
+                                        </button>
+
+                                        if (isAisle)
+                                        {
+                                            <div class="seat-aisle"></div>
+                                        }
+                                    }
+                                </div>
+                                <div class="seat-row-label" style="text-align: left;">@row</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Legend -->
+                <div class="seat-legend">
+                    <div class="legend-item">
+                        <div class="legend-box" style="background-color: rgba(57,211,83,0.12); border: 1px solid rgba(57,211,83,0.35);"></div>
+                        <span>Có thể chọn</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box" style="background-color: var(--cinema-red); border: 1px solid var(--cinema-red-light);"></div>
+                        <span>Đang chọn</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box" style="background-color: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);"></div>
+                        <span>Đã bán</span>
+                    </div>
+                </div>
+
+                <!-- Seat Types info -->
+                <div class="seat-type-row">
+                    <div class="seat-type-item">
+                        <div class="seat-type-dot" style="background-color: var(--cinema-green);"></div>
+                        <span>Ghế Thường (100.000₫)</span>
+                    </div>
+                    <div class="seat-type-item">
+                        <div class="seat-type-dot" style="background-color: var(--cinema-orange);"></div>
+                        <span>Ghế VIP (150.000₫)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Order Panel -->
+        <div class="col-12 col-xl-4">
+            <div class="order-panel">
+                <div class="order-panel-header">
+                    <h5>Chi Tiết Lựa Chọn</h5>
+                </div>
+                <div class="order-panel-body">
+                    <form id="seat-form" asp-controller="Booking" asp-action="Checkout" method="get">
+                        <input type="hidden" id="hidden-selected-seats" name="seats" />
+
+                        <!-- Selected Seats list -->
+                        <div id="selected-seats-list" class="mb-3">
+                            <!-- JS will populate selected seats here -->
+                        </div>
+
+                        <!-- Empty state -->
+                        <div id="empty-seat-state" class="seat-empty-state">
+                            <div class="seat-empty-icon">
+                                <i class="bi bi-ticket" style="font-size: 1.25rem;"></i>
+                            </div>
+                            <p style="font-size: 0.8rem; color: #6B6B85; margin: 0;">Vui lòng chọn ghế từ sơ đồ phòng chiếu</p>
+                        </div>
+
+                        <div id="order-summary-divider" style="display: none;">
+                            <hr style="border-color: rgba(255,255,255,0.06); margin: 1rem 0;" />
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem;">
+                                <div class="order-total-row">
+                                    <span class="order-total-label">Số lượng ghế</span>
+                                    <span id="selected-seat-count" class="order-total-value">0</span>
+                                </div>
+                                <div class="order-total-row">
+                                    <span class="order-grand-label">Tổng cộng</span>
+                                    <span id="seat-total-price" class="order-grand-value">0₫</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="seat-continue-btn" type="submit" class="btn-cinema w-100 justify-content-center" disabled style="padding: 0.875rem;">
+                            Tiếp Tục <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/booking.js" asp-append-version="true"></script>
+}

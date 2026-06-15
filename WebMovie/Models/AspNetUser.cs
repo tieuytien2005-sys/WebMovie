@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace WebMovie.Models
 {
-    public class AspNetUser : IdentityUser
+    public class AspNetUser : IdentityUser<int>
     {
         public string? FullName { get; set; }
         public string? ResetOtpCode { get; set; }

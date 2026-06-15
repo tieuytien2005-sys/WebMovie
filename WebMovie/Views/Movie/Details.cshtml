@@ -1,0 +1,201 @@
+@{
+    ViewData["Title"] = "Chi Tiết Phim";
+    // In production: @model MovieViewModel
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/movie.css" asp-append-version="true" />
+}
+
+@{
+    // Demo data — replace with @Model in production
+    var movie = new {
+        Id = 1,
+        Title = "Avengers: Doomsday",
+        Director = "Joe Russo",
+        Duration = 148,
+        Rating = 9.2,
+        Status = "now_showing",
+        PgRating = "PG-13",
+        ReleaseDate = "30/04/2026",
+        Language = "Tiếng Anh",
+        Description = "Sau những sự kiện thảm khốc trong Avengers: Endgame, vũ trụ Marvel phải đối mặt với một mối đe dọa mới — Doctor Doom, kẻ chinh phục có thể bẻ cong không gian và thời gian. Các siêu anh hùng phải tập hợp lần cuối trong một cuộc chiến định đoạt tương lai của toàn nhân loại.",
+        Genres = new[] { "Hành Động", "Khoa Học Viễn Tưởng", "Phiêu Lưu" },
+        Cast = new[] { "Robert Downey Jr.", "Chris Evans", "Scarlett Johansson", "Benedict Cumberbatch", "Tom Holland" },
+        Poster = "https://image.tmdb.org/t/p/w500/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg",
+        Backdrop = "https://image.tmdb.org/t/p/original/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg",
+        Reviews = new[] {
+            new { User="Minh Tuấn", Date="10/06/2026", Rating=10, Comment="Bộ phim hay nhất Marvel từ trước đến nay! Kịch bản chặt chẽ, cảnh quay mãn nhãn.", Avatar="M" },
+            new { User="Lan Phương", Date="09/06/2026", Rating=9, Comment="Diễn xuất xuất sắc, hiệu ứng hình ảnh đỉnh cao. Xứng đáng với thời gian chờ đợi!", Avatar="L" },
+            new { User="Hải Đăng", Date="08/06/2026", Rating=9, Comment="Một bước ngoặt hoàn toàn mới cho MCU. Cái kết đầy cảm xúc và bất ngờ.", Avatar="H" },
+        }
+    };
+    int filledStars = (int)Math.Round(movie.Rating / 2.0);
+}
+
+<!-- Backdrop -->
+<div class="movie-backdrop">
+    <img src="@movie.Backdrop" alt="@movie.Title" />
+    <div class="movie-backdrop-overlay-v"></div>
+    <div class="movie-backdrop-overlay-h"></div>
+
+    <a asp-controller="Movie" asp-action="Index" class="btn-back">
+        <i class="bi bi-arrow-left"></i> Quay Lại
+    </a>
+
+    <div class="trailer-btn">
+        <button class="trailer-btn-inner">
+            <div class="trailer-play-icon">
+                <i class="bi bi-play-fill" style="color: white; font-size: 1rem;"></i>
+            </div>
+            <span style="font-size: 0.875rem;">Xem Trailer</span>
+        </button>
+    </div>
+</div>
+
+<!-- Content -->
+<div class="movie-detail-content">
+    <div class="row g-5">
+        <!-- Poster -->
+        <div class="col-12 col-lg-3 d-flex justify-content-center justify-content-lg-start">
+            <div class="movie-poster-card animate-fade-up" style="width: 100%; max-width: 280px;">
+                <img src="@movie.Poster" alt="@movie.Title" />
+            </div>
+        </div>
+
+        <!-- Info -->
+        <div class="col-12 col-lg-9 pt-0 pt-lg-5">
+            <!-- Badges -->
+            <div class="movie-badges animate-fade-up">
+                @if (movie.Status == "now_showing")
+                {
+                    <span class="badge-now-showing">Đang Chiếu</span>
+                }
+                else
+                {
+                    <span class="badge-coming-soon">Sắp Chiếu</span>
+                }
+                <span class="badge-surface">@movie.PgRating</span>
+                @foreach (var g in movie.Genres)
+                {
+                    <span class="badge-surface">@g</span>
+                }
+            </div>
+
+            <h1 class="movie-title-large animate-fade-up delay-1">@movie.Title</h1>
+
+            <!-- Meta -->
+            <div class="movie-meta-row animate-fade-up delay-1">
+                <div class="star-display">
+                    <div class="stars">
+                        @for (int s = 1; s <= 5; s++)
+                        {
+                            <i class="bi @(s <= filledStars ? "bi-star-fill star-filled" : "bi-star")" style="color: #F5A623; font-size: 0.875rem;"></i>
+                        }
+                    </div>
+                    <span class="rating-value">@movie.Rating</span>
+                    <span style="font-size: 0.75rem; color: #6B6B85;">/ 10</span>
+                </div>
+                <div class="movie-meta-item">
+                    <i class="bi bi-clock"></i> @movie.Duration phút
+                </div>
+                <div class="movie-meta-item">
+                    <i class="bi bi-calendar3"></i> @movie.ReleaseDate
+                </div>
+                <div class="movie-meta-item">
+                    <i class="bi bi-translate"></i> @movie.Language
+                </div>
+            </div>
+
+            <!-- Synopsis -->
+            <div class="info-card animate-fade-up delay-2">
+                <p class="info-card-label">Nội Dung</p>
+                <p>@movie.Description</p>
+            </div>
+
+            <!-- Director & Cast -->
+            <div class="row g-3 animate-fade-up delay-2">
+                <div class="col-12 col-sm-6">
+                    <div class="info-card">
+                        <p class="info-card-label">Đạo Diễn</p>
+                        <div class="d-flex align-items-center" style="gap: 0.5rem;">
+                            <div style="width: 28px; height: 28px; border-radius: 50%; background-color: #1C1C26; display: flex; align-items: center; justify-content: center;">
+                                <i class="bi bi-person" style="color: #A0A0B8; font-size: 0.75rem;"></i>
+                            </div>
+                            <span style="font-size: 0.875rem; font-weight: 500; color: #F0F0F5;">@movie.Director</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6">
+                    <div class="info-card">
+                        <p class="info-card-label">Diễn Viên</p>
+                        <div class="d-flex flex-wrap" style="gap: 0.375rem;">
+                            @foreach (var actor in movie.Cast.Take(3))
+                            {
+                                <span class="badge-surface" style="font-size: 0.75rem;">@actor</span>
+                            }
+                            @if (movie.Cast.Length > 3)
+                            {
+                                <span class="badge-surface" style="font-size: 0.75rem;">+@(movie.Cast.Length - 3) more</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="animate-fade-up delay-3">
+                @if (movie.Status == "now_showing")
+                {
+                    <a asp-controller="Showtime" asp-action="Index" asp-route-movieId="@movie.Id" class="btn-book-now text-decoration-none">
+                        Đặt Vé Ngay <i class="bi bi-chevron-right ms-1"></i>
+                    </a>
+                }
+                else
+                {
+                    <button class="btn-coming-soon" disabled>
+                        <i class="bi bi-award me-2"></i> Ra Mắt @movie.ReleaseDate
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews -->
+    <div style="margin-top: 4rem; margin-bottom: 4rem;">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h2 style="font-size: 1.3rem; font-weight: 700; margin: 0;">Đánh Giá Khán Giả</h2>
+            <div class="d-flex align-items-center" style="gap: 0.5rem; padding: 0.375rem 0.75rem; background-color: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.2); border-radius: 10px;">
+                <i class="bi bi-star-fill" style="color: #F5A623; font-size: 0.75rem;"></i>
+                <span style="font-weight: 700; color: #F5A623; font-size: 0.875rem;">@movie.Rating</span>
+                <span style="font-size: 0.75rem; color: #6B6B85;">/ 10 · @movie.Reviews.Length đánh giá</span>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            @foreach (var (review, idx) in movie.Reviews.Select((r, i) => (r, i)))
+            {
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="review-card" style="animation-delay: @(idx * 0.08)s;">
+                        <div class="d-flex align-items-center mb-3" style="gap: 0.75rem;">
+                            <div class="reviewer-avatar">@review.Avatar</div>
+                            <div class="flex-grow-1">
+                                <p class="reviewer-name mb-0">@review.User</p>
+                                <p class="reviewer-date mb-0">@review.Date</p>
+                            </div>
+                            <div class="d-flex align-items-center" style="gap: 0.25rem; padding: 0.25rem 0.5rem; background-color: rgba(245,166,35,0.12); border-radius: 100px;">
+                                <i class="bi bi-star-fill" style="color: #F5A623; font-size: 0.6rem;"></i>
+                                <span style="font-size: 0.75rem; font-weight: 700; color: #F5A623;">@review.Rating</span>
+                            </div>
+                        </div>
+                        <p class="review-text">@review.Comment</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/movie.js" asp-append-version="true"></script>
+}

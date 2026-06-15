@@ -28,8 +28,8 @@ namespace WebMovie.Controllers.Api
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
 
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (userId == null) return Unauthorized();
+            var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userIdStr == null || !int.TryParse(userIdStr, out int userId)) return Unauthorized();
 
             // Khởi tạo Transaction
             using var transaction = await _context.Database.BeginTransactionAsync();
@@ -197,8 +197,8 @@ namespace WebMovie.Controllers.Api
         [HttpPost("{id}/pay")]
         public async Task<IActionResult> PayBooking(int id)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (userId == null) return Unauthorized();
+            var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userIdStr == null || !int.TryParse(userIdStr, out int userId)) return Unauthorized();
 
             // Tìm Booking
             var booking = await _context.Bookings.FirstOrDefaultAsync(b => b.Id == id && b.UserId == userId);
@@ -248,8 +248,8 @@ namespace WebMovie.Controllers.Api
         [HttpGet("my-bookings")]
         public async Task<ActionResult<IEnumerable<MyBookingReadDTO>>> GetMyBookings()
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (userId == null) return Unauthorized();
+            var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userIdStr == null || !int.TryParse(userIdStr, out int userId)) return Unauthorized();
 
             var bookings = await _context.Bookings
                 .Include(b => b.Showtime)

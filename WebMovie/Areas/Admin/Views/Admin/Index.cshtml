@@ -1,0 +1,213 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row g-4 mb-4">
+    <!-- KPI cards -->
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="stat-icon-box" style="background-color: rgba(232,68,31,0.1); color: var(--cinema-red);">
+                    <i class="bi bi-film" style="font-size: 1.25rem;"></i>
+                </div>
+                <span class="stat-change"><i class="bi bi-arrow-up-short"></i> +3 mới</span>
+            </div>
+            <p class="stat-label">Tổng Số Phim</p>
+            <h3 class="stat-value">@(ViewBag.TotalMovies ?? 8)</h3>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="stat-icon-box" style="background-color: rgba(57,211,83,0.1); color: var(--cinema-green);">
+                    <i class="bi bi-calendar3" style="font-size: 1.25rem;"></i>
+                </div>
+                <span class="stat-change"><i class="bi bi-arrow-up-short"></i> +12 hôm nay</span>
+            </div>
+            <p class="stat-label">Suất Chiếu</p>
+            <h3 class="stat-value">@(ViewBag.TotalShowtimes ?? 24)</h3>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="stat-icon-box" style="background-color: rgba(59,130,246,0.1); color: var(--cinema-blue);">
+                    <i class="bi bi-ticket-perforated" style="font-size: 1.25rem;"></i>
+                </div>
+                <span class="stat-change" style="background-color: rgba(59,130,246,0.1); color: var(--cinema-blue);"><i class="bi bi-arrow-up-short"></i> +18%</span>
+            </div>
+            <p class="stat-label">Đơn Đặt Vé</p>
+            <h3 class="stat-value">@(ViewBag.TotalBookings ?? 142)</h3>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="stat-icon-box" style="background-color: rgba(245,166,35,0.1); color: var(--cinema-gold);">
+                    <i class="bi bi-currency-dollar" style="font-size: 1.25rem;"></i>
+                </div>
+                <span class="stat-change"><i class="bi bi-arrow-up-short"></i> +12.5%</span>
+            </div>
+            <p class="stat-label">Doanh Thu</p>
+            <h3 class="stat-value">@(ViewBag.TotalRevenue > 0 ? ViewBag.TotalRevenue.ToString("N0") + "₫" : "24,850,000₫")</h3>
+        </div>
+    </div>
+</div>
+
+<!-- Charts & Tables -->
+<div class="row g-4 mb-4">
+    <!-- Chart -->
+    <div class="col-12 col-lg-8">
+        <div class="chart-card">
+            <div class="chart-card-header">
+                <div>
+                    <h4 class="chart-card-title">Thống Kê Doanh Thu</h4>
+                    <p class="chart-card-subtitle">Doanh số bán vé trong 7 ngày qua</p>
+                </div>
+                <div class="chart-period-group">
+                    <button class="chart-period-btn active">7 ngày</button>
+                    <button class="chart-period-btn">30 ngày</button>
+                    <button class="chart-period-btn">1 năm</button>
+                </div>
+            </div>
+
+            <!-- Interactive Chart Area -->
+            <div style="position: relative; height: 260px; width: 100%;">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Movies -->
+    <div class="col-12 col-lg-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 style="margin: 0; font-size: 0.95rem; font-weight: 600;">Phim Bán Chạy Nhất</h5>
+            </div>
+            <div class="card-body">
+                @{
+                    var topMovies = new[]
+                    {
+                        new { Rank=1, Title="Avengers: Doomsday", Sold=1240, Poster="https://image.tmdb.org/t/p/w500/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg" },
+                        new { Rank=2, Title="Inside Out 3", Sold=890, Poster="https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg" },
+                        new { Rank=3, Title="Mission Impossible 8", Sold=750, Poster="https://image.tmdb.org/t/p/w500/z53D7AvSXHhFPFRnBJCfGPIvBbm.jpg" },
+                        new { Rank=4, Title="Lilo & Stitch", Sold=480, Poster="https://image.tmdb.org/t/p/w500/3tPzCstoHPMa8PgN6t5Ixmi97dO.jpg" },
+                    };
+                }
+                @foreach (var m in topMovies)
+                {
+                    <div class="top-movie-item">
+                        <span class="top-movie-rank">@m.Rank</span>
+                        <img src="@m.Poster" alt="@m.Title" class="top-movie-thumb" />
+                        <div class="top-movie-info">
+                            <p class="top-movie-title">@m.Title</p>
+                        </div>
+                        <span class="sold-badge">@m.Sold vé</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Orders Table -->
+<div class="admin-table-wrap">
+    <div class="admin-table-header">
+        <h5 style="margin: 0; font-size: 0.95rem; font-weight: 600;">Giao Dịch Gần Đây</h5>
+        <a href="#" class="btn-ghost" style="font-size: 0.8rem; padding: 0.25rem 0.5rem;">Xem tất cả</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Mã Đơn</th>
+                    <th>Khách Hàng</th>
+                    <th>Phim</th>
+                    <th>Rạp</th>
+                    <th>Thời Gian</th>
+                    <th>Tổng Tiền</th>
+                    <th>Trạng Thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var transactions = new[]
+                    {
+                        new { Code="CMX-982751", User="Minh Tuấn", Movie="Avengers: Doomsday", Cinema="CineMax Q.1", Time="12/06 20:30", Total="315.000₫", Status="Thành công", StatusClass="badge-now-showing" },
+                        new { Code="CMX-982750", User="Ngọc Hân", Movie="Inside Out 3", Cinema="CineMax BT", Time="12/06 19:15", Total="155.000₫", Status="Thành công", StatusClass="badge-now-showing" },
+                        new { Code="CMX-982749", User="Đức Huy", Movie="Superman (2025)", Cinema="CineMax GV", Time="12/06 18:00", Total="210.000₫", Status="Đang chờ", StatusClass="badge-coming-soon" },
+                        new { Code="CMX-982748", User="Thanh Trúc", Movie="Ballerina", Cinema="CineMax Q.1", Time="12/06 17:30", Total="120.000₫", Status="Thành công", StatusClass="badge-now-showing" },
+                    };
+                }
+                @foreach (var t in transactions)
+                {
+                    <tr>
+                        <td style="font-family: monospace; font-weight: 600;">@t.Code</td>
+                        <td>@t.User</td>
+                        <td style="font-weight: 600;">@t.Movie</td>
+                        <td>@t.Cinema</td>
+                        <td>@t.Time</td>
+                        <td style="font-weight: 600; color: var(--cinema-red);">@t.Total</td>
+                        <td><span class="@t.StatusClass">@t.Status</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Load Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            
+            // Premium gradients
+            const gradientBg = ctx.createLinearGradient(0, 0, 0, 260);
+            gradientBg.addColorStop(0, 'rgba(232, 68, 31, 0.25)');
+            gradientBg.addColorStop(1, 'rgba(232, 68, 31, 0.00)');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['T7', 'CN', 'T2', 'T3', 'T4', 'T5', 'T6'],
+                    datasets: [{
+                        label: 'Doanh Thu (Triệu VNĐ)',
+                        data: [18, 22, 14, 16, 19, 21, 24.8],
+                        borderColor: '#E8441F',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#E8441F',
+                        pointBorderColor: '#12121A',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        backgroundColor: gradientBg,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#6B6B85', font: { family: 'Inter' } }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255, 255, 255, 0.04)' },
+                            ticks: { color: '#6B6B85', font: { family: 'Inter' } }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

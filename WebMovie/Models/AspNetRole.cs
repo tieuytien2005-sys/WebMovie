@@ -1,8 +1,8 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 
 namespace WebMovie.Models
 {
-    public class AspNetRole : IdentityRole
+    public class AspNetRole : IdentityRole<int>
     {
 
     }

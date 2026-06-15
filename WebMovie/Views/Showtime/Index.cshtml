@@ -1,0 +1,193 @@
+@{
+    ViewData["Title"] = "Chọn Suất Chiếu";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/booking.css" asp-append-version="true" />
+}
+
+@{
+    var movieTitle = "Avengers: Doomsday";
+    var moviePoster = "https://image.tmdb.org/t/p/w500/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg";
+    var movieDuration = 148;
+    var dates = new[]
+    {
+        new { Label = "Hôm Nay",   Value = "2026-06-12", Display = "12/06" },
+        new { Label = "Ngày Mai",  Value = "2026-06-13", Display = "13/06" },
+        new { Label = "T6 13",     Value = "2026-06-13", Display = "13/06" },
+        new { Label = "T7 14",     Value = "2026-06-14", Display = "14/06" },
+        new { Label = "CN 15",     Value = "2026-06-15", Display = "15/06" },
+    };
+}
+
+<!-- Booking Header -->
+<div class="booking-header">
+    <div class="booking-header-inner">
+        <a asp-controller="Movie" asp-action="Details" asp-route-id="1" class="booking-back-link">
+            <i class="bi bi-arrow-left"></i> Quay lại phim
+        </a>
+        <div class="d-flex align-items-center" style="gap: 1rem;">
+            <img src="@moviePoster" alt="@movieTitle" class="booking-movie-thumb" />
+            <div>
+                <h1 style="font-size: 1.3rem; font-weight: 700; margin: 0;">@movieTitle</h1>
+                <p style="font-size: 0.8rem; color: #6B6B85; margin: 0.25rem 0 0;">@movieDuration phút · PG-13 · Hành Động</p>
+            </div>
+            <!-- Steps (desktop) -->
+            <div class="booking-steps ms-auto d-none d-md-flex">
+                @foreach (var (step, idx) in new[] { "Suất Chiếu", "Chọn Ghế", "Combo", "Thanh Toán" }.Select((s, i) => (s, i)))
+                {
+                    <div class="booking-step">
+                        <div class="step-circle @(idx == 0 ? "active" : "")">@(idx + 1)</div>
+                        <span class="step-label @(idx == 0 ? "active" : "")">@step</span>
+                    </div>
+                    @if (idx < 3) { <i class="bi bi-chevron-right step-chevron" style="font-size: 0.7rem;"></i> }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div style="max-width: 1440px; margin: 0 auto; padding: 2rem 1.5rem;">
+
+    <!-- Filters row -->
+    <div class="d-flex flex-wrap align-items-center mb-4" style="gap: 0.75rem;">
+        <!-- Date selector -->
+        <div class="date-selector">
+            <i class="bi bi-calendar3 ms-2" style="color: #6B6B85; font-size: 0.8rem;"></i>
+            @foreach (var d in dates)
+            {
+                <button class="date-btn @(d.Label == "Hôm Nay" ? "active" : "")"
+                        data-date-btn="@d.Value">
+                    @d.Label
+                </button>
+            }
+        </div>
+
+        <!-- Cinema select -->
+        <select class="form-select" style="width: auto; min-width: 180px;">
+            <option>Tất Cả Rạp</option>
+            <option>CineMax Quận 1</option>
+            <option>CineMax Bình Thạnh</option>
+            <option>CineMax Gò Vấp</option>
+        </select>
+
+        <!-- Format filter -->
+        <div class="date-selector">
+            <i class="bi bi-funnel ms-2" style="color: #6B6B85; font-size: 0.8rem;"></i>
+            @foreach (var fmt in new[] { "Tất Cả", "2D", "3D", "IMAX", "4DX" })
+            {
+                <button class="format-btn @(fmt == "Tất Cả" ? "active" : "")" data-format-btn="@fmt">
+                    @fmt
+                </button>
+            }
+        </div>
+    </div>
+
+    <!-- Showtime Groups -->
+    @{
+        var cinemas = new[]
+        {
+            new
+            {
+                Name = "CineMax Quận 1",
+                Address = "39 Lê Duẩn, Quận 1, TP.HCM",
+                Halls = new[]
+                {
+                    new { Name = "Phòng IMAX 1", Type = "IMAX", Times = new[] {
+                        new { Time="10:00", Format="IMAX 3D", Lang="Tiếng Việt", Seats=120, Price=150000, SoldOut=false },
+                        new { Time="13:30", Format="IMAX 3D", Lang="Phụ Đề",    Seats=15,  Price=150000, SoldOut=false },
+                        new { Time="17:00", Format="IMAX 3D", Lang="Tiếng Việt", Seats=0,   Price=150000, SoldOut=true  },
+                        new { Time="20:30", Format="IMAX 3D", Lang="Phụ Đề",    Seats=85,  Price=150000, SoldOut=false },
+                    }},
+                    new { Name = "Phòng 2D 3", Type = "2D", Times = new[] {
+                        new { Time="09:15", Format="2D",      Lang="Tiếng Việt", Seats=60,  Price=85000,  SoldOut=false },
+                        new { Time="14:45", Format="2D",      Lang="Phụ Đề",    Seats=8,   Price=85000,  SoldOut=false },
+                        new { Time="19:15", Format="2D",      Lang="Tiếng Việt", Seats=95,  Price=85000,  SoldOut=false },
+                    }},
+                }
+            },
+            new
+            {
+                Name = "CineMax Bình Thạnh",
+                Address = "175 Xô Viết Nghệ Tĩnh, Bình Thạnh, TP.HCM",
+                Halls = new[]
+                {
+                    new { Name = "Phòng 3D 2", Type = "3D", Times = new[] {
+                        new { Time="11:00", Format="3D",      Lang="Tiếng Việt", Seats=75,  Price=110000, SoldOut=false },
+                        new { Time="15:30", Format="3D",      Lang="Phụ Đề",    Seats=0,   Price=110000, SoldOut=true  },
+                        new { Time="19:00", Format="3D",      Lang="Tiếng Việt", Seats=50,  Price=110000, SoldOut=false },
+                    }},
+                }
+            },
+        };
+    }
+
+    <div class="d-flex flex-column" style="gap: 1.5rem;">
+        @foreach (var cinema in cinemas)
+        {
+            <div class="showtime-cinema-card">
+                <div class="showtime-cinema-header">
+                    <div class="cinema-icon-box">
+                        <i class="bi bi-geo-alt-fill" style="color: #E8441F; font-size: 0.875rem;"></i>
+                    </div>
+                    <div>
+                        <p style="font-weight: 600; color: #F0F0F5; margin: 0; font-size: 0.9rem;">@cinema.Name</p>
+                        <p style="font-size: 0.75rem; color: #6B6B85; margin: 0;">@cinema.Address</p>
+                    </div>
+                </div>
+                <div style="padding: 1.25rem 1.5rem;">
+                    @foreach (var hall in cinema.Halls)
+                    {
+                        <div style="margin-bottom: 1.25rem;">
+                            <div class="d-flex align-items-center mb-2" style="gap: 0.5rem;">
+                                <span style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #6B6B85;">@hall.Name</span>
+                                <span class="badge-surface" style="font-size: 0.65rem;">@hall.Type</span>
+                            </div>
+                            <div class="d-flex flex-wrap" style="gap: 0.75rem;">
+                                @foreach (var st in hall.Times)
+                                {
+                                    <a href="/Booking/SelectSeat?showtimeId=1"
+                                       class="showtime-btn text-decoration-none @(st.SoldOut ? "sold-out" : "")"
+                                       style="pointer-events: @(st.SoldOut ? "none" : "auto");"
+                                       data-showtime-format="@st.Format">
+                                        <span class="showtime-time" style="color: @(st.SoldOut ? "#3A3A4A" : "#F0F0F5");">@st.Time</span>
+                                        <span class="showtime-info">@st.Lang · @st.Format</span>
+                                        <div>
+                                            @if (st.SoldOut)
+                                            {
+                                                <span class="availability-badge avail-none">Hết Chỗ</span>
+                                            }
+                                            else if (st.Seats < 20)
+                                            {
+                                                <span class="availability-badge avail-low">Còn @st.Seats ghế</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="availability-badge avail-full">Còn @st.Seats ghế</span>
+                                            }
+                                        </div>
+                                        <span style="font-size: 0.7rem; color: #E8441F; font-weight: 600;">
+                                            từ @st.Price.ToString("N0")₫
+                                        </span>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Empty state -->
+    <div id="no-showtimes-msg" style="display: none; text-align: center; padding: 5rem 1.5rem; background-color: #12121A; border: 1px solid rgba(255,255,255,0.06); border-radius: 20px;">
+        <i class="bi bi-clock" style="font-size: 2.5rem; color: #3A3A4A; display: block; margin-bottom: 0.75rem;"></i>
+        <p style="color: #6B6B85;">Không có suất chiếu cho bộ lọc đã chọn.</p>
+        <p style="font-size: 0.875rem; color: #3A3A4A;">Hãy thử chọn ngày hoặc rạp khác.</p>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/booking.js" asp-append-version="true"></script>
+}

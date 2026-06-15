@@ -4,7 +4,7 @@ using WebMovie.Models;
 
 namespace WebMovie.Data
 {
-    public class ApplicationDbContext : IdentityDbContext<AspNetUser, AspNetRole, string>
+    public class ApplicationDbContext : IdentityDbContext<AspNetUser, AspNetRole, int>
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)

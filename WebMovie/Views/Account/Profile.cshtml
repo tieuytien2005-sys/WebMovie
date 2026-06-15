@@ -1,0 +1,189 @@
+@{
+    ViewData["Title"] = "Trang Cá Nhân";
+}
+
+@section Styles {
+    <style>
+        .profile-header-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(232,68,31,0.05) 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.4s ease both;
+        }
+        .profile-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(232,68,31,0.25);
+        }
+        .loyalty-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+        .history-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+        .history-card:hover {
+            border-color: var(--border-soft);
+            transform: translateY(-2px);
+        }
+        .status-badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.25rem 0.625rem;
+            border-radius: 100px;
+        }
+        .status-success {
+            background-color: rgba(57,211,83,0.12);
+            color: var(--cinema-green);
+            border: 1px solid rgba(57,211,83,0.2);
+        }
+        .status-pending {
+            background-color: rgba(245,166,35,0.12);
+            color: var(--cinema-gold);
+            border: 1px solid rgba(245,166,35,0.2);
+        }
+        .status-cancelled {
+            background-color: rgba(255,59,48,0.12);
+            color: #FF3B30;
+            border: 1px solid rgba(255,59,48,0.2);
+        }
+    </style>
+}
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 2.5rem 1.5rem;">
+    <!-- Profile Header -->
+    <div class="profile-header-card">
+        <div class="row g-4 align-items-center">
+            <div class="col-12 col-md-auto d-flex justify-content-center">
+                <div class="profile-avatar">
+                    @User.Identity?.Name?[0].ToString().ToUpper()
+                </div>
+            </div>
+            <div class="col-12 col-md text-center text-md-start">
+                <h1 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.25rem;">@User.Identity?.Name</h1>
+                <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem;">@(User.Identity?.Name)@@gmail.com</p>
+                <div class="d-flex justify-content-center justify-content-md-start gap-2">
+                    <span class="badge-featured"><i class="bi bi-award-fill me-1"></i>Thành Viên Gold</span>
+                    <span class="badge-surface">Gia nhập: 06/2026</span>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="loyalty-card">
+                    <div>
+                        <p style="font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem;">Điểm Tích Lũy</p>
+                        <p style="font-size: 1.5rem; font-weight: 800; color: var(--cinema-gold); margin: 0;">1,250 <span style="font-size: 0.8rem; font-weight: 500;">điểm</span></p>
+                    </div>
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background-color: rgba(245,166,35,0.12); display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-gift" style="color: var(--cinema-gold); font-size: 1.1rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking History -->
+    <div class="row g-4">
+        <!-- History List -->
+        <div class="col-12 col-lg-8">
+            <h2 class="section-title mb-4" style="font-size: 1.25rem;">Lịch Sử Đặt Vé</h2>
+
+            @{
+                var history = new[]
+                {
+                    new { Code="CMX-982751", Movie="Avengers: Doomsday", Rạp="CineMax Quận 1", Time="20:30 · 12/06/2026", Seats="C3, C4", Price="315.000₫", Status="success", StatusLabel="Thành Công" },
+                    new { Code="CMX-112345", Movie="Inside Out 3", Rạp="CineMax Bình Thạnh", Time="15:30 · 01/06/2026", Seats="E12", Price="120.000₫", Status="success", StatusLabel="Thành Công" },
+                    new { Code="CMX-098765", Movie="Ballerina", Rạp="CineMax Gò Vấp", Time="19:00 · 20/05/2026", Seats="A1, A2", Price="170.000₫", Status="cancelled", StatusLabel="Đã Hủy" },
+                };
+            }
+
+            @foreach (var ticket in history)
+            {
+                <div class="history-card">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-12 col-sm">
+                            <div class="d-flex align-items-start gap-3">
+                                <div style="width: 36px; height: 36px; border-radius: 8px; background-color: var(--bg-surface); display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--border-soft);">
+                                    <i class="bi bi-ticket-perforated" style="color: var(--cinema-red); font-size: 1rem;"></i>
+                                </div>
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <p class="mb-0" style="font-weight: 700; font-size: 0.9rem; color: var(--text-primary);">@ticket.Movie</p>
+                                        <span class="status-badge status-@ticket.Status">@ticket.StatusLabel</span>
+                                    </div>
+                                    <p class="mb-0" style="font-size: 0.8rem; color: var(--text-secondary);">@ticket.Rạp · @ticket.Time</p>
+                                    <p class="mb-0" style="font-size: 0.75rem; color: var(--text-muted);">Mã vé: <span style="font-family: monospace; font-weight: 600;">@ticket.Code</span> · Ghế: <span style="font-weight: 600;">@ticket.Seats</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-auto text-sm-end">
+                            <p class="mb-1" style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">@ticket.Price</p>
+                            @if (ticket.Status == "success")
+                            {
+                                <button class="btn-ghost" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="CineToast.show('Đang tải mã vé QR...', 'info')">
+                                    <i class="bi bi-qr-code me-1"></i> Xem QR
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Account details & settings -->
+        <div class="col-12 col-lg-4">
+            <h2 class="section-title mb-4" style="font-size: 1.25rem;">Thông Tin Tài Khoản</h2>
+            <div class="card">
+                <div class="card-body">
+                    <form asp-action="UpdateProfile" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label">Họ và Tên</label>
+                            <input type="text" class="form-control" value="@User.Identity?.Name" name="FullName" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" value="@(User.Identity?.Name)@@gmail.com" readonly style="opacity: 0.6; cursor: not-allowed;" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Số Điện Thoại</label>
+                            <input type="text" class="form-control" value="0901234567" name="PhoneNumber" />
+                        </div>
+                        <button type="submit" class="btn-cinema w-100 justify-content-center" style="padding: 0.75rem;">
+                            Cập Nhật Thông Tin
+                        </button>
+                    </form>
+
+                    <hr style="border-color: var(--border-subtle); margin: 1.5rem 0;" />
+
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn-glass w-100 justify-content-center" style="color: #FF3B30; border-color: rgba(255,59,48,0.2); background-color: rgba(255,59,48,0.04);">
+                            <i class="bi bi-box-arrow-right"></i> Đăng Xuất
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

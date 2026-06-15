@@ -1,0 +1,122 @@
+@{
+    ViewData["Title"] = "Danh Sách Phim";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/movie.css" asp-append-version="true" />
+}
+
+<div style="max-width: 1440px; margin: 0 auto; padding: 2rem 1.5rem;">
+
+    <!-- Page header -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-5" style="gap: 1rem;">
+        <div>
+            <h1 class="section-title" style="font-size: 1.75rem;">Khám Phá Phim</h1>
+            <p class="section-subtitle">Chọn phim yêu thích và đặt vé ngay</p>
+        </div>
+        <div class="search-bar search-clearable" style="max-width: 320px; width: 100%;">
+            <i class="bi bi-search" style="color: #6B6B85; flex-shrink: 0;"></i>
+            <input id="movie-search-input" type="text" placeholder="Tìm theo tên, thể loại..." />
+            <button class="search-clear-btn" style="display: none; background: none; border: none; cursor: pointer; color: #6B6B85; padding: 0; align-items: center;">
+                <i class="bi bi-x"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Tabs + Genre filter -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between mb-4" style="gap: 0.75rem;">
+        <div class="cinema-tabs">
+            <button class="cinema-tab active" data-movie-tab="now_showing">
+                Đang Chiếu
+                <span class="ms-2 px-2 rounded-pill" style="background: rgba(255,255,255,0.15); font-size: 0.65rem;">6</span>
+            </button>
+            <button class="cinema-tab" data-movie-tab="coming_soon">Sắp Chiếu</button>
+            <button class="cinema-tab" data-movie-tab="all">Tất Cả</button>
+        </div>
+
+        <div class="d-flex align-items-center" style="gap: 0.5rem;">
+            <span style="font-size: 0.75rem; color: #6B6B85;">Thể loại:</span>
+            @foreach (var genre in new[] { "Tất Cả", "Hành Động", "Hoạt Hình", "Kinh Dị", "Tình Cảm" })
+            {
+                <button class="btn-surface" style="padding: 0.3rem 0.75rem; font-size: 0.75rem;">@genre</button>
+            }
+        </div>
+    </div>
+
+    <!-- Movie Grid -->
+    <div id="movie-filter-container" class="movies-grid">
+        @{
+            var movies = new[]
+            {
+                new { Id=1, Title="Avengers: Doomsday", Genre="Hành Động", Duration=148, Rating=9.2, Status="now_showing", PgRating="PG-13",
+                      Poster="https://image.tmdb.org/t/p/w500/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg" },
+                new { Id=2, Title="Inside Out 3", Genre="Hoạt Hình", Duration=102, Rating=8.8, Status="now_showing", PgRating="G",
+                      Poster="https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg" },
+                new { Id=3, Title="Mission Impossible 8", Genre="Hành Động", Duration=163, Rating=8.5, Status="now_showing", PgRating="PG-13",
+                      Poster="https://image.tmdb.org/t/p/w500/z53D7AvSXHhFPFRnBJCfGPIvBbm.jpg" },
+                new { Id=4, Title="Lilo & Stitch", Genre="Hoạt Hình", Duration=108, Rating=7.9, Status="now_showing", PgRating="PG",
+                      Poster="https://image.tmdb.org/t/p/w500/3tPzCstoHPMa8PgN6t5Ixmi97dO.jpg" },
+                new { Id=5, Title="Ballerina", Genre="Hành Động", Duration=120, Rating=7.6, Status="now_showing", PgRating="R",
+                      Poster="https://image.tmdb.org/t/p/w500/mvjqqklMpHwOxc40rn7dMhGT0Po.jpg" },
+                new { Id=6, Title="Superman (2025)", Genre="Hành Động", Duration=135, Rating=8.1, Status="now_showing", PgRating="PG-13",
+                      Poster="https://image.tmdb.org/t/p/w500/rddKm5VH3eVwwVqZVPr7SWnHt0v.jpg" },
+                new { Id=7, Title="The Fantastic Four", Genre="Khoa Học Viễn Tưởng", Duration=130, Rating=7.4, Status="coming_soon", PgRating="PG-13",
+                      Poster="https://image.tmdb.org/t/p/w500/k0wlFsj01SasF4bUPOJ2pkM8cSy.jpg" },
+                new { Id=8, Title="Jurassic World Rebirth", Genre="Phiêu Lưu", Duration=140, Rating=7.8, Status="coming_soon", PgRating="PG-13",
+                      Poster="https://image.tmdb.org/t/p/w500/oJmuEdit8KVqEFq6rE0fsGSi7rZ.jpg" },
+            };
+        }
+
+        @foreach (var (movie, i) in movies.Select((m, i) => (m, i)))
+        {
+            <div class="movie-card"
+                 data-movie-card
+                 data-status="@movie.Status"
+                 data-title="@movie.Title.ToLower()"
+                 data-genres="@movie.Genre.ToLower()"
+                 data-movie-href="/Movie/Details/@movie.Id"
+                 style="animation-delay: @(i * 0.05)s;">
+                <div class="movie-card-poster">
+                    <img src="@movie.Poster" alt="@movie.Title" loading="lazy" />
+                    <div class="movie-card-overlay"></div>
+                    @if (movie.Status == "coming_soon")
+                    {
+                        <div class="movie-status-soon"><span class="badge-coming-soon">Sắp Chiếu</span></div>
+                    }
+                    else
+                    {
+                        <div class="movie-status-now"><span class="badge-now-showing">Đang Chiếu</span></div>
+                    }
+                    <div class="movie-rating-badge">
+                        <i class="bi bi-star-fill" style="color: #F5A623; font-size: 0.65rem;"></i>
+                        <span style="color: #F5A623; font-size: 0.75rem; font-weight: 700;">@movie.Rating</span>
+                    </div>
+                    <div class="movie-card-hover-overlay">
+                        <div class="movie-play-btn">
+                            <i class="bi bi-play-fill" style="color: white; font-size: 1rem;"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="movie-card-info">
+                    <p class="movie-card-title">@movie.Title</p>
+                    <div class="movie-card-genres">
+                        <span class="badge-surface">@movie.Genre</span>
+                    </div>
+                    <div class="movie-card-meta">
+                        <i class="bi bi-clock"></i> @movie.Duration phút
+                        <span>•</span> @movie.PgRating
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div id="movies-empty-state" style="display: none; grid-column: 1 / -1;" class="empty-state">
+            <i class="bi bi-film empty-state-icon"></i>
+            <p style="color: #6B6B85;">Không tìm thấy phim phù hợp.</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/movie.js" asp-append-version="true"></script>
+}

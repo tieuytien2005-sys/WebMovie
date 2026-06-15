@@ -1,0 +1,98 @@
+@model IEnumerable<WebMovie.Models.Movie>
+@{
+    ViewData["Title"] = "Quản Lý Phim";
+}
+
+<!-- Filters & Actions Bar -->
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-4" style="gap: 1rem;">
+    <div>
+        <h1 class="section-title" style="font-size: 1.25rem;">Danh Sách Phim</h1>
+        <p class="section-subtitle">Thêm, sửa, xóa danh sách phim chiếu rạp</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <button class="btn-cinema" onclick="CineToast.show('Đang mở form thêm phim mới...', 'info')">
+            <i class="bi bi-plus-lg"></i> Thêm Phim Mới
+        </button>
+    </div>
+</div>
+
+<div class="admin-filters">
+    <div class="search-input-wrap">
+        <i class="bi bi-search" style="color: #6B6B85;"></i>
+        <input type="text" placeholder="Tìm phim..." id="admin-movie-search" />
+    </div>
+
+    <div class="filter-group">
+        <span style="font-size: 0.75rem; color: #6B6B85;">Trạng thái:</span>
+        <button class="filter-btn active">Tất Cả</button>
+        <button class="filter-btn">Đang Chiếu</button>
+        <button class="filter-btn">Sắp Chiếu</button>
+    </div>
+</div>
+
+<!-- Table -->
+<div class="admin-table-wrap">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Ảnh Bìa</th>
+                    <th>Tên Phim</th>
+                    <th>Thể Loại</th>
+                    <th>Thời Lượng</th>
+                    <th>Đánh Giá</th>
+                    <th>Trạng Thái</th>
+                    <th style="width: 100px;">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var demoMovies = new[]
+                    {
+                        new { Title="Avengers: Doomsday", Genre="Hành Động", Duration=148, Rating=9.2, Status="Đang Chiếu", StatusClass="badge-now-showing", Poster="https://image.tmdb.org/t/p/w500/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg" },
+                        new { Title="Inside Out 3", Genre="Hoạt Hình", Duration=102, Rating=8.8, Status="Đang Chiếu", StatusClass="badge-now-showing", Poster="https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg" },
+                        new { Title="Mission Impossible 8", Genre="Hành Động", Duration=163, Rating=8.5, Status="Đang Chiếu", StatusClass="badge-now-showing", Poster="https://image.tmdb.org/t/p/w500/z53D7AvSXHhFPFRnBJCfGPIvBbm.jpg" },
+                        new { Title="Lilo & Stitch", Genre="Hoạt Hình", Duration=108, Rating=7.9, Status="Đang Chiếu", StatusClass="badge-now-showing", Poster="https://image.tmdb.org/t/p/w500/3tPzCstoHPMa8PgN6t5Ixmi97dO.jpg" },
+                        new { Title="Ballerina", Genre="Hành Động", Duration=120, Rating=7.6, Status="Đang Chiếu", StatusClass="badge-now-showing", Poster="https://image.tmdb.org/t/p/w500/mvjqqklMpHwOxc40rn7dMhGT0Po.jpg" },
+                        new { Title="Superman (2025)", Genre="Hành Động", Duration=135, Rating=8.1, Status="Đang Chiếu", StatusClass="badge-now-showing", Poster="https://image.tmdb.org/t/p/w500/rddKm5VH3eVwwVqZVPr7SWnHt0v.jpg" },
+                        new { Title="The Fantastic Four", Genre="Khoa Học Viễn Tưởng", Duration=130, Rating=7.4, Status="Sắp Chiếu", StatusClass="badge-coming-soon", Poster="https://image.tmdb.org/t/p/w500/k0wlFsj01SasF4bUPOJ2pkM8cSy.jpg" },
+                        new { Title="Jurassic World Rebirth", Genre="Phiêu Lưu", Duration=140, Rating=7.8, Status="Sắp Chiếu", StatusClass="badge-coming-soon", Poster="https://image.tmdb.org/t/p/w500/oJmuEdit8KVqEFq6rE0fsGSi7rZ.jpg" },
+                    };
+                }
+                @foreach (var m in demoMovies)
+                {
+                    <tr>
+                        <td>
+                            <img src="@m.Poster" alt="@m.Title" style="width: 36px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-soft);" />
+                        </td>
+                        <td style="font-weight: 600;">@m.Title</td>
+                        <td>@m.Genre</td>
+                        <td>@m.Duration phút</td>
+                        <td style="font-weight: 600; color: var(--cinema-gold);"><i class="bi bi-star-fill me-1"></i>@m.Rating</td>
+                        <td><span class="@m.StatusClass">@m.Status</span></td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="action-btn action-btn-edit" onclick="CineToast.show('Đang mở form sửa...', 'info')" title="Sửa">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button class="action-btn action-btn-delete" onclick="cineConfirm('Bạn có chắc chắn muốn xóa phim này?', ()=>CineToast.show('Đã xóa phim', 'success'))" title="Xóa">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="admin-pagination">
+        <span class="page-info">Hiển thị 1-8 trong số 8 phim</span>
+        <div class="page-btns">
+            <button class="page-btn"><i class="bi bi-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn"><i class="bi bi-chevron-right"></i></button>
+        </div>
+    </div>
+</div>

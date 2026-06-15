@@ -1,8 +1,253 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Trang Chủ";
+    ViewData["Description"] = "Khám phá phim đang chiếu và đặt vé ngay trên CineMax";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
+
+<!-- ── Hero Section ── -->
+<section class="hero-section">
+    <div class="hero-backdrop">
+        <img src="https://image.tmdb.org/t/p/original/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg" alt="Featured Movie" />
+        <div class="hero-overlay-h"></div>
+        <div class="hero-overlay-b"></div>
+    </div>
+
+    <div class="hero-content w-100">
+        <div class="hero-text animate-fade-up">
+            <!-- Badges -->
+            <div class="d-flex align-items-center mb-3" style="gap: 0.5rem;">
+                <span class="badge-featured">
+                    <i class="bi bi-lightning-charge-fill me-1"></i>Nổi Bật
+                </span>
+                <span style="background-color: rgba(245,166,35,0.15); color: #F5A623; border-radius: 100px; padding: 0.25rem 0.625rem; font-size: 0.7rem; font-weight: 600;">
+                    <i class="bi bi-award me-1"></i>IMAX
+                </span>
+            </div>
+
+            <h1 class="hero-title">Avengers: Doomsday</h1>
+
+            <div class="hero-meta">
+                <div class="hero-meta-item" style="color: #F5A623;">
+                    <i class="bi bi-star-fill"></i>
+                    <strong>9.2</strong>
+                </div>
+                <span style="color: #3A3A4A;">•</span>
+                <div class="hero-meta-item">
+                    <i class="bi bi-clock"></i> 148 phút
+                </div>
+                <span style="color: #3A3A4A;">•</span>
+                <div class="hero-meta-item">Hành Động · Khoa Học Viễn Tưởng</div>
+            </div>
+
+            <p class="hero-description">
+                Sau sự kiện Endgame, các Avengers phải đối mặt với một mối đe dọa chưa từng có trong lịch sử vũ trụ Marvel – Doctor Doom, kẻ chinh phục không gian và thời gian...
+            </p>
+
+            <div class="hero-actions">
+                <a href="#" class="btn-cinema" style="padding: 0.75rem 1.5rem;">
+                    Đặt Vé Ngay <i class="bi bi-chevron-right ms-1"></i>
+                </a>
+                <a href="#" class="btn-glass" style="padding: 0.75rem 1.5rem;">
+                    <i class="bi bi-play-circle me-1"></i> Thông Tin
+                </a>
+            </div>
+        </div>
+
+        <!-- Right poster (hidden on mobile) -->
+        <div class="hero-poster d-none d-lg-block">
+            <img src="https://image.tmdb.org/t/p/w500/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg" alt="Movie Poster" />
+        </div>
+    </div>
+</section>
+
+<!-- ── Cinema Selector + Movies Section ── -->
+<section style="max-width: 1440px; margin: 0 auto; padding: 2.5rem 1.5rem;">
+
+    <!-- Section header with search -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between mb-4" style="gap: 1rem;">
+        <div>
+            <h2 class="section-title">Chọn Rạp Chiếu</h2>
+            <p class="section-subtitle">Chọn rạp yêu thích gần bạn</p>
+        </div>
+        <div class="search-bar search-clearable" style="max-width: 300px; width: 100%;">
+            <i class="bi bi-search" style="color: #6B6B85; flex-shrink: 0;"></i>
+            <input type="text" id="movie-search-input" placeholder="Tìm phim, thể loại..." data-filter-target="movie-filter-container" />
+            <button class="search-clear-btn" style="display: none; background: none; border: none; cursor: pointer; color: #6B6B85; padding: 0; align-items: center; justify-content: center;">
+                <i class="bi bi-x"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Cinema cards -->
+    <div class="row g-3 mb-4">
+        @{
+            var cinemas = new[]
+            {
+                new { Name = "CineMax Quận 1", Location = "39 Lê Duẩn, Q.1", Halls = "4 Phòng", Image = "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&q=80" },
+                new { Name = "CineMax Bình Thạnh", Location = "175 Xô Viết Nghệ Tĩnh, BT", Halls = "5 Phòng", Image = "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&q=80" },
+                new { Name = "CineMax Gò Vấp", Location = "4 Nguyễn Oanh, Gò Vấp", Halls = "3 Phòng", Image = "https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=400&q=80" },
+            };
+            int cinemaIdx = 0;
+        }
+        @foreach (var cinema in cinemas)
+        {
+            <div class="col-12 col-md-4">
+                <button class="cinema-card @(cinemaIdx == 0 ? "active" : "")" data-cinema-card onclick="this.closest('.row').querySelectorAll('.cinema-card').forEach(c=>c.classList.remove('active'));this.classList.add('active')">
+                    <div class="cinema-card-image">
+                        <img src="@cinema.Image" alt="@cinema.Name" />
+                        <div class="cinema-card-image-overlay"></div>
+                    </div>
+                    <div class="cinema-card-body">
+                        <div class="d-flex align-items-start justify-content-between">
+                            <div>
+                                <p class="cinema-name">@cinema.Name</p>
+                                <div class="cinema-location">
+                                    <i class="bi bi-geo-alt-fill" style="color: #E8441F; font-size: 0.7rem;"></i>
+                                    @cinema.Location
+                                </div>
+                            </div>
+                            <span style="color: #39D353; font-size: 0.75rem; font-weight: 600; flex-shrink: 0;">@cinema.Halls</span>
+                        </div>
+                        <div class="cinema-halls">
+                            <span class="badge-surface">2D</span>
+                            <span class="badge-surface">3D</span>
+                            @if (cinemaIdx < 2) { <span class="badge-surface">IMAX</span> }
+                        </div>
+                    </div>
+                </button>
+            </div>
+            cinemaIdx++;
+        }
+    </div>
+
+    <!-- Movie Tabs -->
+    <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap" style="gap: 0.75rem;">
+        <div class="cinema-tabs">
+            <button class="cinema-tab active" data-movie-tab="now_showing" onclick="setMovieTab(this)">
+                Đang Chiếu
+                <span class="ms-2 px-2 rounded-pill" style="background-color: rgba(255,255,255,0.15); font-size: 0.65rem;">8</span>
+            </button>
+            <button class="cinema-tab" data-movie-tab="coming_soon" onclick="setMovieTab(this)">
+                Sắp Chiếu
+            </button>
+        </div>
+        <div class="d-flex align-items-center" style="gap: 0.375rem; color: #6B6B85; font-size: 0.75rem;">
+            <i class="bi bi-graph-up"></i> Xu Hướng Hôm Nay
+        </div>
+    </div>
+
+    <!-- Movie Grid -->
+    <div id="movie-filter-container" class="movies-grid">
+        @{
+            var movies = new[]
+            {
+                new { Id=1, Title="Avengers: Doomsday", Genre="Hành Động", Duration=148, Rating=9.2, Status="now_showing", PgRating="PG-13",
+                      Poster="https://image.tmdb.org/t/p/w500/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg" },
+                new { Id=2, Title="Inside Out 3", Genre="Hoạt Hình", Duration=102, Rating=8.8, Status="now_showing", PgRating="G",
+                      Poster="https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg" },
+                new { Id=3, Title="Mission Impossible 8", Genre="Hành Động", Duration=163, Rating=8.5, Status="now_showing", PgRating="PG-13",
+                      Poster="https://image.tmdb.org/t/p/w500/z53D7AvSXHhFPFRnBJCfGPIvBbm.jpg" },
+                new { Id=4, Title="Lilo & Stitch", Genre="Hoạt Hình", Duration=108, Rating=7.9, Status="now_showing", PgRating="PG",
+                      Poster="https://image.tmdb.org/t/p/w500/3tPzCstoHPMa8PgN6t5Ixmi97dO.jpg" },
+                new { Id=5, Title="Ballerina", Genre="Hành Động", Duration=120, Rating=7.6, Status="now_showing", PgRating="R",
+                      Poster="https://image.tmdb.org/t/p/w500/mvjqqklMpHwOxc40rn7dMhGT0Po.jpg" },
+                new { Id=6, Title="Superman (2025)", Genre="Hành Động", Duration=135, Rating=8.1, Status="now_showing", PgRating="PG-13",
+                      Poster="https://image.tmdb.org/t/p/w500/rddKm5VH3eVwwVqZVPr7SWnHt0v.jpg" },
+                new { Id=7, Title="The Fantastic Four", Genre="Khoa Học Viễn Tưởng", Duration=130, Rating=7.4, Status="coming_soon", PgRating="PG-13",
+                      Poster="https://image.tmdb.org/t/p/w500/k0wlFsj01SasF4bUPOJ2pkM8cSy.jpg" },
+                new { Id=8, Title="Jurassic World Rebirth", Genre="Phiêu Lưu", Duration=140, Rating=7.8, Status="coming_soon", PgRating="PG-13",
+                      Poster="https://image.tmdb.org/t/p/w500/oJmuEdit8KVqEFq6rE0fsGSi7rZ.jpg" },
+            };
+        }
+
+        @foreach (var movie in movies)
+        {
+            <div class="movie-card animate-fade-up"
+                 data-movie-card
+                 data-status="@movie.Status"
+                 data-title="@movie.Title.ToLower()"
+                 data-genres="@movie.Genre.ToLower()"
+                 data-movie-href="/Movie/Details/@movie.Id"
+                 style="display: @(movie.Status == "now_showing" ? "" : "none")">
+                <div class="movie-card-poster">
+                    <img src="@movie.Poster" alt="@movie.Title" loading="lazy" />
+                    <div class="movie-card-overlay"></div>
+                    @if (movie.Status == "coming_soon")
+                    {
+                        <div class="movie-status-soon">
+                            <span class="badge-coming-soon">Sắp Chiếu</span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="movie-status-now">
+                            <span class="badge-now-showing">Đang Chiếu</span>
+                        </div>
+                    }
+                    <div class="movie-rating-badge">
+                        <i class="bi bi-star-fill" style="color: #F5A623; font-size: 0.65rem;"></i>
+                        <span style="color: #F5A623; font-size: 0.75rem; font-weight: 700;">@movie.Rating</span>
+                    </div>
+                    <div class="movie-card-hover-overlay">
+                        <div class="movie-play-btn">
+                            <i class="bi bi-play-fill" style="color: white; font-size: 1rem;"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="movie-card-info">
+                    <p class="movie-card-title">@movie.Title</p>
+                    <div class="movie-card-genres">
+                        <span class="badge-surface">@movie.Genre</span>
+                    </div>
+                    <div class="movie-card-meta">
+                        <i class="bi bi-clock"></i> @movie.Duration phút
+                        <span>•</span>
+                        <span>@movie.PgRating</span>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Empty state -->
+        <div id="movies-empty-state" style="display: none; grid-column: 1 / -1;" class="empty-state">
+            <i class="bi bi-film empty-state-icon"></i>
+            <p style="color: #6B6B85;">Không tìm thấy phim phù hợp.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ── Promo Banner ── -->
+<section style="max-width: 1440px; margin: 0 auto; padding: 0 1.5rem 4rem;">
+    <div class="promo-banner">
+        <div>
+            <div class="promo-badge">
+                <i class="bi bi-lightning-charge-fill"></i>
+                Ưu Đãi Đặc Biệt
+            </div>
+            <p class="promo-title">Giảm 20% Đơn Đặt Vé Đầu Tiên</p>
+            <p class="promo-desc">
+                Nhập mã <span class="promo-code">CINE20</span> khi thanh toán. Áp dụng đến 30/06/2026.
+            </p>
+        </div>
+        <a href="#" class="btn-cinema" style="flex-shrink: 0; padding: 0.875rem 1.75rem;">
+            Đặt Ngay & Tiết Kiệm
+        </a>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/movie.js" asp-append-version="true"></script>
+    <script>
+        function setMovieTab(btn) {
+            document.querySelectorAll('[data-movie-tab]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const tab = btn.dataset.movieTab;
+            document.querySelectorAll('[data-movie-card]').forEach(card => {
+                card.style.display = (tab === 'all' || card.dataset.status === tab) ? '' : 'none';
+            });
+        }
+    </script>
+}

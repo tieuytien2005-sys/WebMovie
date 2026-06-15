@@ -1,11 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace WebMovie.Models
 {
     public class Booking
     {
         public int Id { get; set; }
-        public string UserId { get; set; } = null!; 
+        public int UserId { get; set; }
         public int ShowtimeId { get; set; }
         public DateTime BookedAt { get; set; } = DateTime.UtcNow; 
         public decimal SubTotal { get; set; }
@@ -19,7 +19,7 @@ namespace WebMovie.Models
         public string? QRCodeUrl { get; set; }
         public bool IsUsed { get; set; }
         public DateTime? CheckInAt { get; set; }
-        public string? CheckInByStaffId { get; set; }
+        public int? CheckInByStaffId { get; set; }
 
         // Navigation Properties 
         public virtual AspNetUser Customer { get; set; } = null!; 

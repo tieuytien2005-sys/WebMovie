@@ -35,7 +35,7 @@ namespace WebMovie.Controllers.Api
                 var authClaims = new List<Claim>
                 {
                     new Claim(ClaimTypes.Name, user.UserName ?? ""),
-                    new Claim(ClaimTypes.NameIdentifier, user.Id),
+                    new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                     new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
                 };
 
@@ -90,6 +90,8 @@ namespace WebMovie.Controllers.Api
                 var errors = result.Errors.Select(e => e.Description).ToList();
                 return BadRequest(new { Message = "User creation failed!", Errors = errors });
             }
+
+            await _userManager.AddToRoleAsync(user, "User");
 
             return Ok(new { Message = "User created successfully!" });
         }

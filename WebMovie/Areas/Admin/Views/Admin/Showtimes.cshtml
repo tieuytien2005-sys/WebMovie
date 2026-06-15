@@ -1,0 +1,108 @@
+@{
+    ViewData["Title"] = "Quản Lý Suất Chiếu";
+}
+
+<!-- Filters & Actions Bar -->
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-4" style="gap: 1rem;">
+    <div>
+        <h1 class="section-title" style="font-size: 1.25rem;">Danh Sách Suất Chiếu</h1>
+        <p class="section-subtitle">Thêm, sửa, xóa suất chiếu phim theo rạp và phòng</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <button class="btn-cinema" onclick="CineToast.show('Đang mở form thêm suất chiếu mới...', 'info')">
+            <i class="bi bi-plus-lg"></i> Thêm Suất Chiếu
+        </button>
+    </div>
+</div>
+
+<div class="admin-filters">
+    <div class="search-input-wrap">
+        <i class="bi bi-search" style="color: #6B6B85;"></i>
+        <input type="text" placeholder="Tìm kiếm rạp, phòng hoặc phim..." />
+    </div>
+
+    <div class="filter-group">
+        <span style="font-size: 0.75rem; color: #6B6B85;">Rạp:</span>
+        <button class="filter-btn active">Tất Cả</button>
+        <button class="filter-btn">Quận 1</button>
+        <button class="filter-btn">Bình Thạnh</button>
+        <button class="filter-btn">Gò Vấp</button>
+    </div>
+</div>
+
+<!-- Table -->
+<div class="admin-table-wrap">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Phim</th>
+                    <th>Rạp Chiếu</th>
+                    <th>Phòng</th>
+                    <th>Định Dạng</th>
+                    <th>Thời Gian Chiếu</th>
+                    <th>Giá Vé Gốc</th>
+                    <th>Ghế Trống</th>
+                    <th style="width: 100px;">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var demoShowtimes = new[]
+                    {
+                        new { Movie="Avengers: Doomsday", Cinema="CineMax Quận 1", Hall="Phòng IMAX 1", Format="IMAX 3D", Time="12/06 20:30", Price="150.000₫", Seats="85 / 120", StatusClass="avail-full" },
+                        new { Movie="Avengers: Doomsday", Cinema="CineMax Quận 1", Hall="Phòng 2D 3", Format="2D", Time="12/06 19:15", Price="85.000₫", Seats="95 / 100", StatusClass="avail-full" },
+                        new { Movie="Inside Out 3", Cinema="CineMax Quận 1", Hall="Phòng 2D 3", Format="2D", Time="12/06 14:45", Price="85.000₫", Seats="8 / 100", StatusClass="avail-low" },
+                        new { Movie="Superman (2025)", Cinema="CineMax Bình Thạnh", Hall="Phòng 3D 2", Format="3D", Time="12/06 19:00", Price="110.000₫", Seats="50 / 80", StatusClass="avail-full" },
+                        new { Movie="Avengers: Doomsday", Cinema="CineMax Bình Thạnh", Hall="Phòng 3D 2", Format="3D", Time="12/06 15:30", Price="110.000₫", Seats="Hết chỗ", StatusClass="avail-none" },
+                    };
+                }
+                @foreach (var s in demoShowtimes)
+                {
+                    <tr>
+                        <td style="font-weight: 600;">@s.Movie</td>
+                        <td>@s.Cinema</td>
+                        <td>@s.Hall</td>
+                        <td><span class="badge-surface">@s.Format</span></td>
+                        <td>@s.Time</td>
+                        <td style="font-weight: 600; color: var(--cinema-red);">@s.Price</td>
+                        <td>
+                            @if (s.Seats == "Hết chỗ")
+                            {
+                                <span class="availability-badge avail-none">Hết Chỗ</span>
+                            }
+                            else if (s.Seats.StartsWith("8 /"))
+                            {
+                                <span class="availability-badge avail-low">Sắp Hết (@s.Seats)</span>
+                            }
+                            else
+                            {
+                                <span class="availability-badge avail-full">@s.Seats</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="action-btn action-btn-edit" onclick="CineToast.show('Đang mở form sửa...', 'info')" title="Sửa">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button class="action-btn action-btn-delete" onclick="cineConfirm('Bạn có chắc chắn muốn xóa suất chiếu này?', ()=>CineToast.show('Đã xóa suất chiếu', 'success'))" title="Xóa">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="admin-pagination">
+        <span class="page-info">Hiển thị 1-5 trong số 5 suất chiếu</span>
+        <div class="page-btns">
+            <button class="page-btn"><i class="bi bi-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn"><i class="bi bi-chevron-right"></i></button>
+        </div>
+    </div>
+</div>

@@ -1,11 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace WebMovie.Models
 {
     public class Review
     {
         public int Id { get; set; }
-        public string UserId { get; set; } = null!; 
+        public int UserId { get; set; }
         public int MovieId { get; set; }
         public int? BookingId { get; set; } // Cho phép null để giải quyết vòng lặp Cascade 
         public int Rating { get; set; }

@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Đặt Vé Thành Công";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/booking.css" asp-append-version="true" />
+}
+
+<div class="success-wrapper">
+    <div class="card success-card shadow-lg">
+        <div class="card-body p-5">
+            <!-- Success Icon -->
+            <div class="success-icon animate-fade-in">
+                <i class="bi bi-check-lg" style="color: white; font-size: 2.5rem;"></i>
+            </div>
+
+            <!-- Title -->
+            <h1 class="success-title">Đặt Vé Thành Công!</h1>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                Cảm ơn bạn đã tin tưởng CineMax. Vé xem phim của bạn đã được xác nhận và lưu vào hệ thống.
+            </p>
+
+            <!-- Ticket Summary -->
+            <div class="ticket-summary">
+                <div class="ticket-summary-row">
+                    <span class="ticket-summary-label">Mã Đặt Vé</span>
+                    <span class="ticket-summary-value text-cinema-red" style="font-weight: 700; font-size: 1rem; letter-spacing: 0.05em;">CMX-982751</span>
+                </div>
+                <div class="ticket-summary-row">
+                    <span class="ticket-summary-label">Phim</span>
+                    <span class="ticket-summary-value" style="font-weight: 600;">Avengers: Doomsday</span>
+                </div>
+                <div class="ticket-summary-row">
+                    <span class="ticket-summary-label">Rạp</span>
+                    <span class="ticket-summary-value">CineMax Quận 1</span>
+                </div>
+                <div class="ticket-summary-row">
+                    <span class="ticket-summary-label">Thời Gian</span>
+                    <span class="ticket-summary-value">20:30 · Thứ Sáu, 12/06/2026</span>
+                </div>
+                <div class="ticket-summary-row">
+                    <span class="ticket-summary-label">Ghế</span>
+                    <span class="ticket-summary-value text-cinema-green" style="font-weight: 600;">C3, C4</span>
+                </div>
+                <div class="ticket-summary-row mb-0">
+                    <span class="ticket-summary-label">Tổng Tiền</span>
+                    <span class="ticket-summary-value" style="font-weight: 700; color: var(--text-primary);">315.000₫</span>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <p style="color: var(--text-muted); font-size: 0.75rem; margin-bottom: 2rem;">
+                Vui lòng xuất trình Mã Đặt Vé tại quầy vé hoặc máy soát vé tự động tại rạp để nhận vé cứng của bạn.
+            </p>
+
+            <!-- Actions -->
+            <div class="d-flex flex-column gap-2">
+                <a asp-controller="Account" asp-action="Profile" class="btn-cinema justify-content-center">
+                    <i class="bi bi-ticket-perforated"></i> Xem Lịch Sử Đặt Vé
+                </a>
+                <a asp-controller="Home" asp-action="Index" class="btn-glass justify-content-center">
+                    Trở Lại Trang Chủ
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

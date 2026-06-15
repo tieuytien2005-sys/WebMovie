@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace WebMovie.Models
 {
@@ -9,7 +9,7 @@ namespace WebMovie.Models
         public int SeatId { get; set; }
         [StringLength(20)]
         public string Status { get; set; } = null!; // Available | Held | Booked 
-        public string? HeldByUserId { get; set; }
+        public int? HeldByUserId { get; set; }
         public DateTime? HeldUntil { get; set; }
 
         // Bổ sung để giải phóng ghế nhanh và chống trùng đặt ghế (Concurrency)
